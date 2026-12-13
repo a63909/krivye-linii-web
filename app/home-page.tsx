@@ -229,7 +229,7 @@ export default function Home() {
           id="main-navigation"
           aria-label="Главное меню"
         >
-          <a href="#portfolio" onClick={closeMenu}>Работы</a>
+          <Link href="/portfolio" onClick={closeMenu}>Портфолио</Link>
           <ServicesMenu
             id="home-services-navigation"
             open={servicesOpen}

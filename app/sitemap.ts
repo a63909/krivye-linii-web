@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { projects } from "./work/projects";
+import { portfolioProjects } from "./portfolio/projects";
 
 const baseUrl = "https://web.curvedlines.ru";
 
@@ -67,6 +68,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.55,
     },
     ...projectPages,
+    {
+      url: `${baseUrl}/portfolio`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    ...portfolioProjects.map((project) => ({
+      url: `${baseUrl}/portfolio/${project.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     {
       url: `${baseUrl}/privacy`,
       lastModified: new Date(),
